@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лекция тапсырмалары – Тіл WIKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --c-pri: #1a4fa8;
+      --c-lgt: #3b82f6;
+      --c-acc: #f97316;
+      --c-bg1: #e8f0fe;
+      --c-bg2: #d0e4ff;
+      --c-card: rgba(255,255,255,0.92);
+      --c-muted: #64748b;
+      --c-text: #1e293b;
+      --shadow: 0 8px 30px rgba(26,79,168,0.13);
+      --r: 18px;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Roboto',sans-serif;
+      background:linear-gradient(135deg,var(--c-bg1) 0%,var(--c-bg2) 100%);
+      min-height:100vh;
+      color:var(--c-text);
+      overflow-x:hidden;
+    }
+
+    /* ── Orbs ── */
+    .orb { position:fixed; border-radius:50%; filter:blur(80px); opacity:0.3; pointer-events:none; z-index:0; animation:floatOrb 12s ease-in-out infinite alternate; }
+    .o1 { width:420px;height:420px;background:radial-gradient(circle,#6ea8ff,#1a4fa8);top:-100px;left:-120px; }
+    .o2 { width:340px;height:340px;background:radial-gradient(circle,#fbbf24,#f97316);bottom:0;right:-80px;animation-delay:4s; }
+    .o3 { width:260px;height:260px;background:radial-gradient(circle,#a78bfa,#7c3aed);top:45%;left:78%;animation-delay:8s; }
+    @keyframes floatOrb { from{transform:translate(0,0);}to{transform:translate(28px,36px);} }
+
+    /* ── Floating letters ── */
+    .fl { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden; }
+    .fl span { position:absolute;font-size:3.5rem;font-weight:900;color:var(--c-pri);opacity:0.055;bottom:-80px;left:var(--x,50%);animation:riseUp 14s ease-in infinite;animation-delay:var(--d,0s); }
+    @keyframes riseUp { 0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:.055;}90%{opacity:.03;}100%{transform:translateY(-110vh) rotate(28deg);opacity:0;} }
+
+    /* ── Page wrapper ── */
+    .pw { position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:40px 24px 80px; }
+
+    /* ── Back ── */
+    .back-btn { display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:linear-gradient(135deg,var(--c-pri),var(--c-lgt));color:#fff;text-decoration:none;border-radius:40px;font-weight:700;font-size:.95rem;box-shadow:0 4px 18px rgba(26,79,168,.35);transition:all .35s cubic-bezier(.175,.885,.32,1.275);margin-bottom:36px; }
+    .back-btn:hover { transform:translateY(-4px) scale(1.03);box-shadow:0 10px 28px rgba(26,79,168,.48); }
+
+    /* ── Title ── */
+    .page-title { text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:var(--c-pri);letter-spacing:1px;margin-bottom:8px;line-height:1.2; }
+    .page-sub   { text-align:center;color:var(--c-muted);font-size:1rem;margin-bottom:48px; }
+
+    /* ── Grid ── */
+    .quiz-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+      gap:22px;
+    }
+
+    /* ── Quiz card ── */
+    .quiz-card {
+      background:var(--c-card);
+      backdrop-filter:blur(16px);
+      border-radius:var(--r);
+      padding:26px 24px 22px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.6);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      animation:fadeUp .5s ease-out forwards;
+      opacity:0;
+      position:relative;
+      overflow:hidden;
+      transition:transform .35s cubic-bezier(.175,.885,.32,1.275), box-shadow .35s ease;
+    }
+    .quiz-card:hover {
+      transform:translateY(-7px) scale(1.015);
+      box-shadow:0 20px 42px rgba(26,79,168,.2);
+    }
+    /* colored top stripe */
+    .quiz-card::before {
+      content:'';
+      position:absolute;
+      top:0; left:0;
+      width:100%; height:4px;
+      background:linear-gradient(to right, var(--c-pri), var(--c-lgt));
+    }
+
+    /* ── Card header ── */
+    .card-head { display:flex;align-items:center;gap:14px; }
+    .card-badge {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:44px; height:44px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--c-pri),var(--c-lgt));
+      color:#fff;
+      font-weight:900;
+      font-size:1.1rem;
+      box-shadow:0 4px 12px rgba(26,79,168,.35);
+      flex-shrink:0;
+    }
+    .card-titles { flex:1; }
+    .card-main { font-size:1rem;font-weight:700;color:var(--c-pri);line-height:1.35;margin-bottom:3px; }
+    .card-sub  { font-size:.8rem;color:var(--c-acc);font-weight:600; }
+
+    .card-divider { height:1px;background:linear-gradient(to right,transparent,rgba(26,79,168,.18),transparent); }
+
+    /* ── Go Button ── */
+    .go-btn {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px 20px;
+      background:linear-gradient(135deg,var(--c-pri),var(--c-lgt));
+      color:#fff;
+      text-decoration:none;
+      border-radius:12px;
+      font-weight:700;
+      font-size:.95rem;
+      letter-spacing:.3px;
+      box-shadow:0 4px 14px rgba(26,79,168,.35);
+      transition:all .3s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .go-btn:hover {
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 8px 24px rgba(26,79,168,.5);
+    }
+    .go-btn .arrow { transition:transform .25s ease; }
+    .go-btn:hover .arrow { transform:translateX(5px); }
+
+    /* ── Animation delays ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);} }
+    .quiz-card:nth-child(1)  { animation-delay:.04s; }
+    .quiz-card:nth-child(2)  { animation-delay:.08s; }
+    .quiz-card:nth-child(3)  { animation-delay:.12s; }
+    .quiz-card:nth-child(4)  { animation-delay:.16s; }
+    .quiz-card:nth-child(5)  { animation-delay:.20s; }
+    .quiz-card:nth-child(6)  { animation-delay:.24s; }
+    .quiz-card:nth-child(7)  { animation-delay:.28s; }
+    .quiz-card:nth-child(8)  { animation-delay:.32s; }
+    .quiz-card:nth-child(9)  { animation-delay:.36s; }
+    .quiz-card:nth-child(10) { animation-delay:.40s; }
+    .quiz-card:nth-child(11) { animation-delay:.44s; }
+    .quiz-card:nth-child(12) { animation-delay:.48s; }
+    .quiz-card:nth-child(13) { animation-delay:.04s; }
+    .quiz-card:nth-child(14) { animation-delay:.08s; }
+    .quiz-card:nth-child(15) { animation-delay:.12s; }
+    .quiz-card:nth-child(16) { animation-delay:.16s; }
+    .quiz-card:nth-child(17) { animation-delay:.20s; }
+    .quiz-card:nth-child(18) { animation-delay:.24s; }
+    .quiz-card:nth-child(19) { animation-delay:.28s; }
+    .quiz-card:nth-child(20) { animation-delay:.32s; }
+    .quiz-card:nth-child(21) { animation-delay:.36s; }
+    .quiz-card:nth-child(22) { animation-delay:.40s; }
+    .quiz-card:nth-child(23) { animation-delay:.44s; }
+    .quiz-card:nth-child(24) { animation-delay:.48s; }
+
+    @media(max-width:600px){
+      .quiz-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Orbs -->
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="orb o3" aria-hidden="true"></div>
+
+  <!-- Floating letters -->
+  <div class="fl" aria-hidden="true">
+    <span style="--x:8%;--d:0s">Ә</span>
+    <span style="--x:22%;--d:3s">Ғ</span>
+    <span style="--x:38%;--d:7s">Қ</span>
+    <span style="--x:55%;--d:1s">Ң</span>
+    <span style="--x:70%;--d:5s">Ө</span>
+    <span style="--x:83%;--d:9s">Ұ</span>
+    <span style="--x:93%;--d:2s">Ү</span>
+    <span style="--x:48%;--d:11s">І</span>
+  </div>
+
+  <div class="pw">
+    <a href="tasks.html" class="back-btn" id="back-tasks-btn">&#8592; Тапсырмаларға қайту</a>
+
+    <h1 class="page-title">📝 Лекция тапсырмалары</h1>
+    <p class="page-sub">24 сабақ бойынша Google Forms тесттері · Тапсырманы ашу үшін батырманы басыңыз</p>
+
+    <div class="quiz-grid" id="quiz-grid">
+
+      <!-- Card 1 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">1</div>
+          <div class="card-titles">
+            <div class="card-main">Алаш идеясы</div>
+            <div class="card-sub">Жаңа атаулар емлесі</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/6Pi7gcNCSgNcnbJY6" target="_blank" rel="noopener" id="quiz-link-1">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">2</div>
+          <div class="card-titles">
+            <div class="card-main">Ахмет Байтұрсынұлы кім?</div>
+            <div class="card-sub">Будан сөздер емлесі</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/ibeqPYAysY1b7ZPb7" target="_blank" rel="noopener" id="quiz-link-2">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">3</div>
+          <div class="card-titles">
+            <div class="card-main">Алаш арыстары тіл туралы</div>
+            <div class="card-sub">Діни мазмұндағы сөздер</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/UQiH4SBk9uH94bQB7" target="_blank" rel="noopener" id="quiz-link-3">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">4</div>
+          <div class="card-titles">
+            <div class="card-main">Музыканың үлкен кітабы</div>
+            <div class="card-sub">Орыс тілінен енген сөздер</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/s1PfwhjuEcuj2rPr5" target="_blank" rel="noopener" id="quiz-link-4">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">5</div>
+          <div class="card-titles">
+            <div class="card-main">Білім жарысы</div>
+            <div class="card-sub">Тіркесті сөздер емлесі</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/D53cYgF4yiFQfTv88" target="_blank" rel="noopener" id="quiz-link-5">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">6</div>
+          <div class="card-titles">
+            <div class="card-main">Қазақ мәдениеті: заңғар биік</div>
+            <div class="card-sub">Интонация. Пауза</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/pzxDAQRwMVKGedM89" target="_blank" rel="noopener" id="quiz-link-6">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">7</div>
+          <div class="card-titles">
+            <div class="card-main">Мағжан мен Жүсіпбек</div>
+            <div class="card-sub">Ритм</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/UbdQnfbwsZSunKd5A" target="_blank" rel="noopener" id="quiz-link-7">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">8</div>
+          <div class="card-titles">
+            <div class="card-main">Отырар өркениеті</div>
+            <div class="card-sub">Тембр</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/1ubEk8LGKMqccPkSA" target="_blank" rel="noopener" id="quiz-link-8">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">9</div>
+          <div class="card-titles">
+            <div class="card-main">ТМД елдерінің тарихы</div>
+            <div class="card-sub">Көркем әдебиет тілі</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/qSDzprH3eJknRfTM9" target="_blank" rel="noopener" id="quiz-link-9">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">10</div>
+          <div class="card-titles">
+            <div class="card-main">Еуразиялық Одақ: болашақ стратегиясы</div>
+            <div class="card-sub">Грамматикалық норма</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/Gk1W7LuzydbNunDN6" target="_blank" rel="noopener" id="quiz-link-10">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">11</div>
+          <div class="card-titles">
+            <div class="card-main">Қаныш Сәтбаев ғылым-білім туралы</div>
+            <div class="card-sub">Көркем әдебиет стилі</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/sLNHgpXRgxHxYqFLA" target="_blank" rel="noopener" id="quiz-link-11">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">12</div>
+          <div class="card-titles">
+            <div class="card-main">Адам капиталы</div>
+            <div class="card-sub">Публицистикалық және ғылыми стильдер</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/kTz33qXjQEMdpVQi8" target="_blank" rel="noopener" id="quiz-link-12">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 13 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">13</div>
+          <div class="card-titles">
+            <div class="card-main">Тілдің пайда болуы туралы ілім</div>
+            <div class="card-sub">Тілдік норма</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/Ph3JAGaZq3Cs7Xiy8" target="_blank" rel="noopener" id="quiz-link-13">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 14 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">14</div>
+          <div class="card-titles">
+            <div class="card-main">Байлық пен кедейлік</div>
+            <div class="card-sub">Сөзжасам</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/Vto2yjyXnf5DP7929" target="_blank" rel="noopener" id="quiz-link-14">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 15 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">15</div>
+          <div class="card-titles">
+            <div class="card-main">Қазақстандағы әлеуметтік топтар</div>
+            <div class="card-sub">Туынды сөздер</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/gHnZ4jtLkWBKmZen6" target="_blank" rel="noopener" id="quiz-link-15">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 16 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">16</div>
+          <div class="card-titles">
+            <div class="card-main">Ғаламдағы ғажайып ғимараттар</div>
+            <div class="card-sub">Сөз байланысының түрлері</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/wfJt4nEyLV54zA2YA" target="_blank" rel="noopener" id="quiz-link-16">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 17 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">17</div>
+          <div class="card-titles">
+            <div class="card-main">Қожа Ахмет Ясауи кесенесі</div>
+            <div class="card-sub">Сөйлем</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/5nNmSyBP4CDFxzdt5" target="_blank" rel="noopener" id="quiz-link-17">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 18 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">18</div>
+          <div class="card-titles">
+            <div class="card-main">Киіз үйдің түрлері</div>
+            <div class="card-sub">Сөйлемнің түрлері</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/dZYJEYaSisrGcYKz9" target="_blank" rel="noopener" id="quiz-link-18">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 19 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">19</div>
+          <div class="card-titles">
+            <div class="card-main">Әлемдік саясат</div>
+            <div class="card-sub">Нүкте</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/AJtNZ7dkqHuJcE1b8" target="_blank" rel="noopener" id="quiz-link-19">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 20 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">20</div>
+          <div class="card-titles">
+            <div class="card-main">Жаһандану: пайдасы мен зияны</div>
+            <div class="card-sub">Көп нүкте</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/X4sV2ee5hc3sYxkv9" target="_blank" rel="noopener" id="quiz-link-20">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 21 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">21</div>
+          <div class="card-titles">
+            <div class="card-main">Әлемдік саясаттың көшбасшылары</div>
+            <div class="card-sub">Үтір</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/MS9Yykx82t6LdhUN8" target="_blank" rel="noopener" id="quiz-link-21">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 22 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">22</div>
+          <div class="card-titles">
+            <div class="card-main">Шешендік өнер тарихы</div>
+            <div class="card-sub">Нүктелі үтір</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/RnuFicZVNKFbxnSL8" target="_blank" rel="noopener" id="quiz-link-22">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 23 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">23</div>
+          <div class="card-titles">
+            <div class="card-main">Шешендік сөздердің зерттелуі</div>
+            <div class="card-sub">Жақша</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/vSiokcXRhp2uQrxq7" target="_blank" rel="noopener" id="quiz-link-23">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Card 24 -->
+      <div class="quiz-card">
+        <div class="card-head">
+          <div class="card-badge">24</div>
+          <div class="card-titles">
+            <div class="card-main">Сөйлеу мәдениеті</div>
+            <div class="card-sub">Төл сөз бен автор сөз</div>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <a class="go-btn" href="https://forms.gle/BPV8KmYaQL2YZWPV7" target="_blank" rel="noopener" id="quiz-link-24">
+          📋 Тапсырманы орындау <span class="arrow">→</span>
+        </a>
+      </div>
+
+    </div><!-- /quiz-grid -->
+  </div><!-- /pw -->
+
+</body>
+</html>
